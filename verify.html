@@ -17,6 +17,8 @@ input{width:min(100%,360px);box-sizing:border-box;cursor:text}
 #cert{display:block;width:100%;height:auto;margin:12px 0;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 [hidden]{display:none!important}
 .lang{position:fixed;right:12px;bottom:12px;background:#fff;color:#222;border:2px solid #222}
+.foot{color:#ffd9c9;font:700 1.2rem "Cormorant Garamond",Georgia,serif;text-shadow:0 0 3px #000,0 0 6px #000}
+body.c .foot{color:#27466b;text-shadow:none}
 @page{margin:0}
 @media print{body,body.c,body.h{background:#fff}main{padding:0;max-width:none}.no,.lang{display:none!important}#cert{box-shadow:none;margin:0 auto;width:auto;max-width:100%;max-height:100vh}}
 </style>
@@ -27,7 +29,7 @@ input{width:min(100%,360px);box-sizing:border-box;cursor:text}
 <form class="box no" id="f"><label><span data-t="enter"></span><br><input id="num" placeholder="12345678" inputmode="numeric"></label><button data-t="check"></button></form>
 <p class="no" id="status" role="status"></p>
 <canvas id="cert" width="1728" height="2304" hidden></canvas>
-<div class="no"><button id="save" data-t="save" hidden></button><button id="print" data-t="print" hidden></button><button id="wa" data-t="wa" hidden></button><button id="copy" data-t="copy" hidden></button><br><a class="home" href="/" data-t="home"></a><br><a class="home" id="help" data-t="help"></a><br><small>farbeyondthesun.vercel.app@gmail.com</small></div>
+<div class="no"><button id="save" data-t="save" hidden></button><button id="print" data-t="print" hidden></button><button id="wa" data-t="wa" hidden></button><button id="copy" data-t="copy" hidden></button><br><a class="home foot" href="/" data-t="home"></a><br><a class="home foot" id="help" data-t="help"></a><br><span class="foot">farbeyondthesun.vercel.app@gmail.com</span></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
