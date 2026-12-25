@@ -5,7 +5,7 @@ module.exports = async (req, res) => {
   const l = LOTS.find(x => x.id === lot);
   const owner = String(name || '').trim().slice(0, 60);
   if (!l || owner.length < 2) return res.status(400).json({ error: 'invalid' });
-  const site = process.env.SITE_URL || 'https://terrenosdelmasalla.vercel.app';
+  const site = process.env.SITE_URL || 'https://farbeyondthesun.vercel.app';
   const r = await fetch('https://app.recurrente.com/api/checkouts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-SECRET-KEY': process.env.RECURRENTE_SECRET_KEY },
