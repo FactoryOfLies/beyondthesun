@@ -6,6 +6,8 @@
 <title>Afterlife Lots</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <button class="lang" id="lang"></button>
@@ -45,13 +47,15 @@ function render(){
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go;};});
 $('d-back').onclick=function(){location.hash=cur.id[0]==='c'?'cielo':'infierno';};
 $('lang').onclick=function(){lang=lang==='en'?'es':'en';try{localStorage.lang=lang;}catch(e){}render();};
-$('d-buy').onclick=function(){$('err').textContent='';$('dlg').showModal();};
+$('d-buy').onclick=function(){track('buy:'+cur.id);$('err').textContent='';$('dlg').showModal();};
 $('cancel').onclick=function(){$('dlg').close();};
 $('f').onsubmit=function(e){e.preventDefault();$('pay').disabled=true;
  fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lot:cur.id,name:$('owner').value,lang:lang})})
  .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){try{localStorage.checkout=d.id;}catch(e){}location.href=d.url;})
  .catch(function(){$('err').textContent=T[lang].err;$('pay').disabled=false;});};
-window.onhashchange=function(){window.scrollTo(0,0);render();};render();
+function track(ev){fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ev:ev}),keepalive:true}).catch(function(){});}
+function view(){var h=location.hash.slice(1);track(cur?cur.id:h==='cielo'||h==='infierno'?h:'inicio');}
+window.onhashchange=function(){window.scrollTo(0,0);render();view();};render();view();
 </script>
 </body>
 </html>
